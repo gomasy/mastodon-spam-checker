@@ -24,7 +24,11 @@ rust_i18n::i18n!("locales", fallback = "en");
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
-    if rustls::crypto::ring::default_provider()
+    // ring provider is deprecated since rustls 0.23.48 (no post-quantum key exchange),
+    // but it is still functional and avoids pulling in aws-lc-rs.
+    #[allow(deprecated)]
+    let provider = rustls::crypto::ring::default_provider();
+    if provider
         .install_default()
         .is_err()
     {
