@@ -28,10 +28,7 @@ async fn main() -> Result<()> {
     // but it is still functional and avoids pulling in aws-lc-rs.
     #[allow(deprecated)]
     let provider = rustls::crypto::ring::default_provider();
-    if provider
-        .install_default()
-        .is_err()
-    {
+    if provider.install_default().is_err() {
         bail!("failed to install rustls crypto provider");
     }
 
